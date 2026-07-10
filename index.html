@@ -35,28 +35,44 @@
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,400&display=swap" rel="stylesheet">
 
 <style>
-  body { font-family: 'Plus Jakarta Sans', sans-serif; }
+  html, body { font-family: 'Plus Jakarta Sans', sans-serif; }
 
   .hero-radial-overlay {
-    background: linear-gradient(105deg, rgba(15, 61, 46, 1) 0%, rgba(15, 61, 46, 0.95) 45%, rgba(15, 61, 46, 0.75) 100%);
+    background:
+      radial-gradient(circle at 15% 15%, rgba(201, 162, 39, 0.16) 0%, transparent 45%),
+      radial-gradient(circle at 85% 90%, rgba(201, 162, 39, 0.10) 0%, transparent 50%),
+      linear-gradient(160deg, #0F3D2E 0%, #0C3226 55%, #0A281F 100%);
   }
 
-  .glass-panel {
-    background: rgba(255, 255, 255, 0.06);
-    backdrop-filter: blur(12px);
-    -webkit-backdrop-filter: blur(12px);
-    border: 1px solid rgba(255, 255, 255, 0.12);
+  .wordmark {
+    letter-spacing: 0.02em;
+    line-height: 0.92;
+  }
+  .wordmark .thin { font-weight: 300; opacity: 0.92; }
+  .wordmark .bold { font-weight: 800; }
+
+  .divider-line {
+    height: 1px;
+    background: linear-gradient(90deg, transparent 0%, rgba(201,162,39,0.55) 50%, transparent 100%);
   }
 
-  .update-card {
-    background: #FFFFFF;
-    border: 1px solid #F5F3EE;
-    transition: all 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+  .headline-gradient {
+    background: linear-gradient(95deg, #FFFFFF 0%, #FFFFFF 55%, #E8C766 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
   }
-  .update-card:hover {
-    transform: translateY(-4px);
-    box-shadow: 0 20px 40px -15px rgba(15, 61, 46, 0.1);
-    border-color: #C9A227;
+
+  .mini-card {
+    background: rgba(255, 255, 255, 0.045);
+    border: 1px solid rgba(255, 255, 255, 0.10);
+    backdrop-filter: blur(6px);
+    -webkit-backdrop-filter: blur(6px);
+    transition: all 0.3s ease;
+  }
+  .mini-card:hover {
+    border-color: rgba(201, 162, 39, 0.5);
+    background: rgba(255, 255, 255, 0.07);
   }
 
   .suggestion-card {
@@ -64,176 +80,193 @@
     border: 1px dashed rgba(15, 61, 46, 0.18);
   }
 
-  .cta-btn {
-    transition: all 0.3s ease;
-  }
+  .cta-btn { transition: all 0.3s ease; }
   .cta-btn:hover {
     transform: translateY(-2px);
-    box-shadow: 0 14px 28px -10px rgba(15, 61, 46, 0.35);
+    box-shadow: 0 16px 30px -10px rgba(201, 162, 39, 0.45);
+  }
+
+  .scroll-hint {
+    animation: bob 1.8s ease-in-out infinite;
+  }
+  @keyframes bob {
+    0%, 100% { transform: translateY(0); opacity: 0.6; }
+    50% { transform: translateY(6px); opacity: 1; }
   }
 
   @keyframes fadeUp {
-    from { opacity: 0; transform: translateY(20px); }
+    from { opacity: 0; transform: translateY(18px); }
     to { opacity: 1; transform: translateY(0); }
   }
   .fade-up { animation: fadeUp 0.7s ease both; }
-  .fade-up-1 { animation-delay: 0.05s; }
-  .fade-up-2 { animation-delay: 0.15s; }
-  .fade-up-3 { animation-delay: 0.25s; }
-  .fade-up-4 { animation-delay: 0.35s; }
+  .fade-up-1 { animation-delay: 0.03s; }
+  .fade-up-2 { animation-delay: 0.12s; }
+  .fade-up-3 { animation-delay: 0.22s; }
+  .fade-up-4 { animation-delay: 0.32s; }
+  .fade-up-5 { animation-delay: 0.42s; }
+
+  /* Keep the whole "first view" block tall enough to breathe, but never force a scroll on typical screens */
+  .first-view {
+    min-height: 100svh;
+  }
 </style>
 </head>
 <body class="bg-brand-light text-brand-dark">
 
-  <!-- ================= TOP BANNER / HERO ================= -->
-  <section class="relative bg-brand-green overflow-hidden">
+  <!-- ================= FIRST VIEW: everything essential, no scrolling needed ================= -->
+  <section class="first-view relative bg-brand-green overflow-hidden flex flex-col">
     <div class="absolute inset-0 hero-radial-overlay"></div>
-    <div class="relative z-10 max-w-4xl mx-auto px-5 sm:px-8 py-12 sm:py-16 text-center text-white">
 
-      <div class="fade-up fade-up-1 flex justify-center mb-6">
-        <div class="bg-white rounded-xl px-5 py-3 shadow-lg inline-flex flex-col items-center leading-tight">
-          <span class="text-brand-green font-extrabold text-lg sm:text-xl tracking-wider">HARMANS</span>
-          <span class="text-brand-gold text-[10px] sm:text-xs font-semibold tracking-[0.2em]">TRADING</span>
+    <div class="relative z-10 flex-1 flex flex-col justify-center max-w-5xl mx-auto w-full px-5 sm:px-8 py-8 sm:py-10 text-white">
+
+      <!-- Full-width wordmark treatment replacing the small boxed logo -->
+      <div class="fade-up fade-up-1 text-center mb-5 sm:mb-7">
+        <div class="wordmark text-[13vw] sm:text-6xl md:text-7xl uppercase">
+          <span class="thin text-white">HARMANS</span> <span class="bold text-brand-gold">TRADING</span>
+        </div>
+        <div class="divider-line w-40 sm:w-56 mx-auto mt-3"></div>
+      </div>
+
+      <!-- Status pill -->
+      <div class="fade-up fade-up-2 flex justify-center mb-4 sm:mb-5">
+        <div class="inline-flex items-center space-x-2.5 bg-white/10 border border-white/20 px-4 py-1.5 rounded-full text-[10px] sm:text-xs font-semibold tracking-[0.15em]">
+          <span class="w-1.5 h-1.5 rounded-full bg-brand-gold animate-pulse"></span>
+          <span>WEBSITE UPDATE</span>
         </div>
       </div>
 
-      <div class="fade-up fade-up-2 inline-flex items-center space-x-2.5 bg-white/10 border border-white/20 px-4 py-2 rounded-full text-xs font-semibold tracking-wider mb-6">
-        <span class="w-2 h-2 rounded-full bg-brand-gold animate-pulse"></span>
-        <span>WEBSITE UPDATE</span>
-      </div>
-
-      <h1 class="fade-up fade-up-3 text-2xl sm:text-4xl font-extrabold tracking-tight leading-tight mb-4">
-        Congratulations! Your Website<br class="hidden sm:inline"> Has Been <span class="text-brand-gold">Updated</span>
+      <!-- Headline, given more visual interest -->
+      <h1 class="fade-up fade-up-3 text-center font-extrabold tracking-tight leading-[1.05] mb-3 sm:mb-4">
+        <span class="block text-lg sm:text-2xl md:text-3xl text-emerald-100/80 font-semibold mb-1">Congratulations!</span>
+        <span class="headline-gradient block text-2xl sm:text-4xl md:text-5xl">Your Website Has Been Updated</span>
       </h1>
 
-      <p class="fade-up fade-up-4 text-sm sm:text-base text-emerald-100/90 max-w-2xl mx-auto leading-relaxed">
-        We recently completed a full check-up of harmanstrading.com to make sure everything is running smoothly, looks professional, and works reliably for every visitor and every job applicant. Here's a simple summary of what we did.
+      <p class="fade-up fade-up-4 text-center text-xs sm:text-base text-emerald-100/80 max-w-xl mx-auto leading-relaxed mb-6 sm:mb-8">
+        A full check-up of harmanstrading.com — same look you know, working better behind the scenes.
       </p>
+
+      <!-- Compact improvement strip: all 4 items visible without scrolling -->
+      <div class="fade-up fade-up-5 grid grid-cols-2 sm:grid-cols-4 gap-2.5 sm:gap-4 mb-6 sm:mb-8 max-w-4xl mx-auto w-full">
+
+        <div class="mini-card rounded-xl p-3 sm:p-4 text-center">
+          <i class="bi bi-translate text-brand-gold text-lg sm:text-xl mb-1.5 block"></i>
+          <p class="text-[10px] sm:text-xs font-semibold leading-snug">Language Switch Fixed</p>
+        </div>
+
+        <div class="mini-card rounded-xl p-3 sm:p-4 text-center">
+          <i class="bi bi-send-check text-brand-gold text-lg sm:text-xl mb-1.5 block"></i>
+          <p class="text-[10px] sm:text-xs font-semibold leading-snug">Forms Made Reliable</p>
+        </div>
+
+        <div class="mini-card rounded-xl p-3 sm:p-4 text-center">
+          <i class="bi bi-search text-brand-gold text-lg sm:text-xl mb-1.5 block"></i>
+          <p class="text-[10px] sm:text-xs font-semibold leading-snug">Easier to Find on Google</p>
+        </div>
+
+        <div class="mini-card rounded-xl p-3 sm:p-4 text-center">
+          <i class="bi bi-shield-check text-brand-gold text-lg sm:text-xl mb-1.5 block"></i>
+          <p class="text-[10px] sm:text-xs font-semibold leading-snug">Full Health Check Done</p>
+        </div>
+
+      </div>
+
+      <!-- CTA -->
+      <div class="fade-up fade-up-5 flex justify-center">
+        <a href="https://www.harmanstrading.com/" target="_blank" rel="noopener noreferrer"
+           class="cta-btn inline-flex items-center justify-center bg-brand-gold hover:opacity-95 text-brand-dark font-bold text-sm sm:text-base px-7 sm:px-9 py-3.5 sm:py-4 rounded-xl shadow-lg">
+          <i class="bi bi-box-arrow-up-right mr-2.5"></i>
+          Go to Website
+        </a>
+      </div>
+    </div>
+
+    <!-- Scroll hint -->
+    <div class="relative z-10 pb-4 sm:pb-5 flex justify-center">
+      <i class="bi bi-chevron-down text-white/50 text-lg scroll-hint"></i>
     </div>
   </section>
 
-  <!-- ================= WHAT WE DID ================= -->
-  <section class="py-10 sm:py-16">
+  <!-- ================= BELOW THE FOLD: details + looking ahead ================= -->
+  <section class="py-10 sm:py-14">
     <div class="max-w-5xl mx-auto px-5 sm:px-8">
 
-      <div class="text-center max-w-2xl mx-auto mb-8 sm:mb-12">
-        <h2 class="text-xl sm:text-3xl font-extrabold text-brand-green tracking-tight">What We Improved</h2>
-        <div class="w-12 h-1 bg-brand-gold mx-auto my-4 rounded-full"></div>
-        <p class="text-slate-600 text-sm sm:text-base">
-          Everything below was checked, tested, and fixed quietly in the background — your website looks exactly the same, but works better.
-        </p>
+      <div class="text-center max-w-2xl mx-auto mb-7 sm:mb-9">
+        <h2 class="text-lg sm:text-2xl font-extrabold text-brand-green tracking-tight">What We Improved, In Detail</h2>
+        <div class="w-10 h-1 bg-brand-gold mx-auto my-3 rounded-full"></div>
       </div>
 
-      <div class="grid grid-cols-1 sm:grid-cols-2 gap-5 sm:gap-6">
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-5 mb-8">
 
-        <div class="update-card p-6 rounded-2xl">
-          <div class="w-12 h-12 bg-brand-green text-brand-gold rounded-full flex items-center justify-center mb-4 shadow-md">
-            <i class="bi bi-translate text-xl"></i>
-          </div>
-          <h3 class="font-bold text-brand-green text-base mb-2">Language Switch Now Works Properly</h3>
-          <p class="text-slate-600 text-sm leading-relaxed">
+        <div class="bg-white border border-brand-light rounded-xl p-5">
+          <h3 class="font-bold text-brand-green text-sm mb-1.5"><i class="bi bi-translate text-brand-gold mr-1.5"></i>Language Switch Now Works Properly</h3>
+          <p class="text-slate-600 text-xs leading-relaxed">
             Visitors can now switch between English, Bengali, and Arabic and the whole page changes correctly — before, it would stop partway through and leave some sections untranslated.
           </p>
         </div>
 
-        <div class="update-card p-6 rounded-2xl">
-          <div class="w-12 h-12 bg-brand-green text-brand-gold rounded-full flex items-center justify-center mb-4 shadow-md">
-            <i class="bi bi-send-check text-xl"></i>
-          </div>
-          <h3 class="font-bold text-brand-green text-base mb-2">Job & Inquiry Forms Made More Reliable</h3>
-          <p class="text-slate-600 text-sm leading-relaxed">
-            If a form ever fails to send for any reason, the applicant now sees a clear message with your WhatsApp number instead of a false "success" — so you never quietly miss a lead.
+        <div class="bg-white border border-brand-light rounded-xl p-5">
+          <h3 class="font-bold text-brand-green text-sm mb-1.5"><i class="bi bi-send-check text-brand-gold mr-1.5"></i>Job & Inquiry Forms Made More Reliable</h3>
+          <p class="text-slate-600 text-xs leading-relaxed">
+            If a form ever fails to send, the applicant now sees a clear message with your WhatsApp number instead of a false "success" — so you never quietly miss a lead.
           </p>
         </div>
 
-        <div class="update-card p-6 rounded-2xl">
-          <div class="w-12 h-12 bg-brand-green text-brand-gold rounded-full flex items-center justify-center mb-4 shadow-md">
-            <i class="bi bi-search text-xl"></i>
-          </div>
-          <h3 class="font-bold text-brand-green text-base mb-2">Easier for Google to Find You</h3>
-          <p class="text-slate-600 text-sm leading-relaxed">
-            We added the behind-the-scenes information that helps Google and social media (Facebook, WhatsApp link previews) understand and display your business correctly when shared.
+        <div class="bg-white border border-brand-light rounded-xl p-5">
+          <h3 class="font-bold text-brand-green text-sm mb-1.5"><i class="bi bi-search text-brand-gold mr-1.5"></i>Easier for Google to Find You</h3>
+          <p class="text-slate-600 text-xs leading-relaxed">
+            We added the behind-the-scenes information that helps Google and social media (Facebook, WhatsApp previews) display your business correctly when shared.
           </p>
         </div>
 
-        <div class="update-card p-6 rounded-2xl">
-          <div class="w-12 h-12 bg-brand-green text-brand-gold rounded-full flex items-center justify-center mb-4 shadow-md">
-            <i class="bi bi-shield-check text-xl"></i>
-          </div>
-          <h3 class="font-bold text-brand-green text-base mb-2">General Clean-Up & Health Check</h3>
-          <p class="text-slate-600 text-sm leading-relaxed">
-            We removed old unused files, fixed a technical formatting issue in the page code, and reviewed every button and link across desktop and mobile to make sure nothing is broken.
+        <div class="bg-white border border-brand-light rounded-xl p-5">
+          <h3 class="font-bold text-brand-green text-sm mb-1.5"><i class="bi bi-shield-check text-brand-gold mr-1.5"></i>General Clean-Up & Health Check</h3>
+          <p class="text-slate-600 text-xs leading-relaxed">
+            We removed old unused files, fixed a technical formatting issue in the page code, and reviewed every button and link across desktop and mobile.
           </p>
         </div>
 
       </div>
 
-      <p class="text-center text-xs sm:text-sm text-slate-500 mt-8 max-w-2xl mx-auto">
+      <p class="text-center text-xs text-slate-500 mb-10 sm:mb-14 max-w-2xl mx-auto">
         We'll also be sending you a short checklist separately with a few quick questions (like which WhatsApp number should be shown), so the site reflects your business exactly as it is today.
       </p>
 
-    </div>
-  </section>
-
-  <!-- ================= WHAT WE COULD EXPLORE NEXT (soft, non-promotional) ================= -->
-  <section class="py-10 sm:py-14 bg-white border-y border-brand-light">
-    <div class="max-w-5xl mx-auto px-5 sm:px-8">
-
-      <div class="text-center max-w-2xl mx-auto mb-8">
-        <h2 class="text-lg sm:text-2xl font-extrabold text-brand-green tracking-tight">Looking Ahead</h2>
-        <div class="w-10 h-1 bg-brand-gold mx-auto my-3 rounded-full"></div>
-        <p class="text-slate-600 text-sm">
-          A few ideas worth keeping in mind as the business grows — no pressure, just things we could look into together whenever you're ready.
+      <!-- Looking Ahead -->
+      <div class="text-center max-w-2xl mx-auto mb-6">
+        <h2 class="text-base sm:text-xl font-extrabold text-brand-green tracking-tight">Looking Ahead</h2>
+        <div class="w-8 h-1 bg-brand-gold mx-auto my-3 rounded-full"></div>
+        <p class="text-slate-600 text-xs sm:text-sm">
+          A few ideas worth keeping in mind as the business grows — no pressure, just things we could look into whenever you're ready.
         </p>
       </div>
 
-      <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 sm:gap-5">
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-3.5 sm:gap-4">
 
-        <div class="suggestion-card p-5 rounded-xl text-center">
-          <div class="text-brand-gold mb-2.5">
-            <i class="bi bi-graph-up-arrow text-2xl"></i>
-          </div>
-          <h4 class="font-bold text-brand-green text-sm mb-1.5">Getting Found on Google</h4>
-          <p class="text-xs text-slate-600 leading-relaxed">Helping more people in Saudi Arabia and abroad discover your website when they search for manpower services.</p>
+        <div class="suggestion-card p-4 rounded-xl text-center">
+          <i class="bi bi-graph-up-arrow text-brand-gold text-xl mb-2 block"></i>
+          <h4 class="font-bold text-brand-green text-xs mb-1">Getting Found on Google</h4>
+          <p class="text-[11px] text-slate-600 leading-relaxed">Helping more people discover your website when they search for manpower services.</p>
         </div>
 
-        <div class="suggestion-card p-5 rounded-xl text-center">
-          <div class="text-brand-gold mb-2.5">
-            <i class="bi bi-facebook text-2xl"></i>
-          </div>
-          <h4 class="font-bold text-brand-green text-sm mb-1.5">A Stronger Facebook Page</h4>
-          <p class="text-xs text-slate-600 leading-relaxed">Small improvements to your Facebook page so it works better alongside your website for reaching clients and job seekers.</p>
+        <div class="suggestion-card p-4 rounded-xl text-center">
+          <i class="bi bi-facebook text-brand-gold text-xl mb-2 block"></i>
+          <h4 class="font-bold text-brand-green text-xs mb-1">A Stronger Facebook Page</h4>
+          <p class="text-[11px] text-slate-600 leading-relaxed">Small improvements so your Facebook page works better alongside your website.</p>
         </div>
 
-        <div class="suggestion-card p-5 rounded-xl text-center">
-          <div class="text-brand-gold mb-2.5">
-            <i class="bi bi-megaphone text-2xl"></i>
-          </div>
-          <h4 class="font-bold text-brand-green text-sm mb-1.5">Reaching More Clients Faster</h4>
-          <p class="text-xs text-slate-600 leading-relaxed">Simple, targeted online ads that could put your services in front of the right companies at the right time.</p>
+        <div class="suggestion-card p-4 rounded-xl text-center">
+          <i class="bi bi-megaphone text-brand-gold text-xl mb-2 block"></i>
+          <h4 class="font-bold text-brand-green text-xs mb-1">Reaching More Clients Faster</h4>
+          <p class="text-[11px] text-slate-600 leading-relaxed">Simple, targeted ads that put your services in front of the right companies.</p>
         </div>
 
       </div>
 
-    </div>
-  </section>
-
-  <!-- ================= CTA ================= -->
-  <section class="py-12 sm:py-16">
-    <div class="max-w-2xl mx-auto px-5 sm:px-8 text-center">
-      <h2 class="text-xl sm:text-2xl font-extrabold text-brand-green mb-3">Ready to See It Live?</h2>
-      <p class="text-slate-600 text-sm mb-7">Your website looks and works exactly as you know it — just healthier under the hood.</p>
-
-      <a href="https://www.harmanstrading.com/" target="_blank" rel="noopener noreferrer"
-         class="cta-btn inline-flex items-center justify-center bg-brand-green hover:bg-brand-greenLight text-white font-bold text-sm px-8 py-4 rounded-xl shadow-md">
-        <i class="bi bi-box-arrow-up-right mr-2.5"></i>
-        Go to Website
-      </a>
     </div>
   </section>
 
   <!-- ================= FOOTER ================= -->
-  <footer class="bg-brand-green text-emerald-100/70 py-6 border-t border-brand-greenLight">
+  <footer class="bg-brand-green text-emerald-100/70 py-5 border-t border-brand-greenLight">
     <div class="max-w-5xl mx-auto px-5 sm:px-8 text-center text-xs">
       <p>This update was carried out on behalf of Harmans Trading.</p>
       <p class="mt-1 text-emerald-100/50">Maintained by GalaxaTech</p>
